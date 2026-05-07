@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Currency Converter</title>
+  <style>
+    body{
+      font-family:Arial;
+      background:#eef2f3;
+      text-align:center;
+      padding:40px;
+    }
+    .box{
+      background:white;
+      width:300px;
+      margin:auto;
+      padding:20px;
+      border-radius:10px;
+    }
+    input,select{
+      width:90%;
+      padding:10px;
+      margin:10px;
+    }
+    button{
+      padding:10px 20px;
+      background:purple;
+      color:white;
+      border:none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+
+<h1>Currency Converter</h1>
+
+<input type="number" id="amount" placeholder="Enter Amount">
+
+<select id="currency">
+  <option value="83">USD to INR</option>
+  <option value="90">EUR to INR</option>
+  <option value="1">INR to INR</option>
+</select>
+
+<button onclick="convert()">Convert</button>
+
+<h2 id="result"></h2>
+
+</div>
+
+<script>
+function convert(){
+
+  let amount=
+  document.getElementById("amount").value;
+
+  let rate=
+  document.getElementById("currency").value;
+
+  let result=amount*rate;
+
+  document.getElementById("result").innerHTML=
+  "Converted Amount = ₹" + result;
+}
+</script>
+
+</body>
+</html>

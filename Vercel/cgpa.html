@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CGPA Calculator</title>
+  <style>
+    body{
+      font-family: Arial;
+      background:#f2f2f2;
+      text-align:center;
+      padding:40px;
+    }
+    .box{
+      background:white;
+      padding:20px;
+      width:300px;
+      margin:auto;
+      border-radius:10px;
+      box-shadow:0 0 10px gray;
+    }
+    input{
+      width:90%;
+      padding:10px;
+      margin:10px;
+    }
+    button{
+      padding:10px 20px;
+      background:blue;
+      color:white;
+      border:none;
+      cursor:pointer;
+    }
+    h2{
+      color:green;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h1>CGPA Calculator</h1>
+
+  <input type="number" id="s1" placeholder="Subject 1 GPA">
+  <input type="number" id="s2" placeholder="Subject 2 GPA">
+  <input type="number" id="s3" placeholder="Subject 3 GPA">
+  <input type="number" id="s4" placeholder="Subject 4 GPA">
+
+  <button onclick="calculate()">Calculate CGPA</button>
+
+  <h2 id="result"></h2>
+</div>
+
+<script>
+function calculate(){
+  let s1=parseFloat(document.getElementById("s1").value)||0;
+  let s2=parseFloat(document.getElementById("s2").value)||0;
+  let s3=parseFloat(document.getElementById("s3").value)||0;
+  let s4=parseFloat(document.getElementById("s4").value)||0;
+
+  let cgpa=(s1+s2+s3+s4)/4;
+
+  document.getElementById("result").innerHTML=
+  "CGPA = " + cgpa.toFixed(2);
+}
+</script>
+
+</body>
+</html>

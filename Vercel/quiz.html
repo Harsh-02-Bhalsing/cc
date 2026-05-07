@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quiz App</title>
+  <style>
+    body{
+      font-family:Arial;
+      background:#f2f2f2;
+      text-align:center;
+      padding:40px;
+    }
+    .box{
+      background:white;
+      width:400px;
+      margin:auto;
+      padding:20px;
+      border-radius:10px;
+    }
+    button{
+      padding:10px 20px;
+      margin-top:20px;
+      background:green;
+      color:white;
+      border:none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+
+<h1>Online Quiz</h1>
+
+<h3>1. HTML stands for?</h3>
+
+<input type="radio" name="q1" value="0"> Hyper Tool Markup Language<br>
+<input type="radio" name="q1" value="1"> Hyper Text Markup Language<br>
+<input type="radio" name="q1" value="0"> Home Text Language<br>
+
+<button onclick="checkAnswer()">Submit</button>
+
+<h2 id="result"></h2>
+
+</div>
+
+<script>
+function checkAnswer(){
+
+  let answers=document.getElementsByName("q1");
+
+  let score=0;
+
+  for(let i=0;i<answers.length;i++){
+    if(answers[i].checked){
+      score+=parseInt(answers[i].value);
+    }
+  }
+
+  document.getElementById("result").innerHTML=
+  "Your Score: " + score + "/1";
+}
+</script>
+
+</body>
+</html>
